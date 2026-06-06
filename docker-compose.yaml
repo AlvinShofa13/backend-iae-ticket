@@ -7,6 +7,7 @@ services:
     build:
       context: ./user-service
       dockerfile: Dockerfile
+    env_file: .env
     ports:
       - "50051:50051"
 
@@ -14,6 +15,7 @@ services:
     build:
       context: ./event-ticket-service
       dockerfile: Dockerfile
+    env_file: .env
     ports:
       - "50052:50052"
 
@@ -21,6 +23,7 @@ services:
     build:
       context: ./payment-service
       dockerfile: Dockerfile
+    env_file: .env
     ports:
       - "50053:50053"
 
@@ -28,5 +31,6 @@ services:
     build:
       context: ./notification-service
       dockerfile: Dockerfile
+    env_file: .env
     ports:
       - "50054:50054"
