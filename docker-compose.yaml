@@ -4,21 +4,29 @@ services:
 
 
   user-service:
-    build: ./user-service
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile
     ports:
       - "50051:50051"
 
   event-service:
-    build: ./event-ticket-service
+    build:
+      context: ./event-ticket-service
+      dockerfile: Dockerfile
     ports:
       - "50052:50052"
 
   payment-service:
-    build: ./payment-service
+    build:
+      context: ./payment-service
+      dockerfile: Dockerfile
     ports:
       - "50053:50053"
 
   notification-service:
-    build: ./notification-service
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile
     ports:
       - "50054:50054"
