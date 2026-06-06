@@ -2,6 +2,8 @@ import grpc from "@grpc/grpc-js";
 import protoLoader from "@grpc/proto-loader";
 import path from "path";
 import { fileURLToPath } from "url";
+import dotenv from "dotenv";
+dotenv.config();
 import { registerUser, loginUser, getAllUsers, deleteUser, getUserById,updateUserProfile } from "./services/userService.js"; 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -87,7 +89,7 @@ const userService = {
 const server = new grpc.Server();
 server.addService(userProto.UserService.service, userService);
 
-const PORT = 50051;
+const PORT = process.env.PORT || 50051;
 server.bindAsync(`0.0.0.0:${PORT}`, grpc.ServerCredentials.createInsecure(), (err) => {
   if (err) throw err;
   console.log(`✅ User Service running on port ${PORT}`);
