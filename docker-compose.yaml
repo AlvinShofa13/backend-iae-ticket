@@ -2,10 +2,6 @@ version: '3.9'
 
 services:
 
-  gateway:
-    build: ./api-gateway
-    ports:
-      - "3000:3000"
 
   user-service:
     build: ./user-service
